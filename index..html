@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+       body {
+        
+  min-height: 100vh;
+  margin: 0;
+
+  background:
+    linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)),
+    url("b.jpg");
+
+  background-repeat: no-repeat;
+  background-position: center;
+  background-attachment: fixed;
+  background-size: cover;
+}
+
+h1 {
+    font-family: Helvetica, ;
+    color: white;
+    text-align: center;
+    justify-content: center;
+}
+
+    </style>
+    <title>Document</title>
+</head>
+<body>
+<h1>
+    Hello, World!
+</h1>
+<div id="timcontent">
+
+</div>
+
+<div id="gradecontent"></div>
+
+<input type="number" id="numberInput" placeholder="Enter a number">
+<button id="checkBtn">Check Grade</button>
+<script >
+let timcontent = document.getElementById('timcontent');
+ let numberInput = document.getElementById('numberInput');
+let checkBtn = document.getElementById('checkBtn');
+
+function getGrade(grade) {
+    if (grade >= 90) {
+        return "A";
+    } else if (grade >= 80) {
+        return "B";
+    } else if (grade >= 70) {
+        return "C";
+    } else if (grade >= 60) {
+        return "D";
+    } else {
+        return "F";
+    }
+}
+
+// Button click par grade check karo
+checkBtn.addEventListener('click', () => {
+    let score = Number(numberInput.value); // input se value le li
+    if (isNaN(score ) || score < 0 || score > 100) {
+        console.log("Please enter a valid number!");
+
+    } else {
+        console.log("Your grade is:", getGrade(score));
+        gradecontent.textContent = "Your grade is: " + getGrade(score);
+        gradecontent.style.color = "white";
+        gradecontent.style.fontSize = "20px";
+    }
+});
+
+
+
+
+function startTimer(timeLeft) {
+  const timer = setInterval(() => {
+    // Handle text content and warning
+    let text;
+    if (timeLeft < 0) {
+      text = "⏰ Time's up!";
+    } else {
+      text = `Time left: ${timeLeft}s`;
+      if (timeLeft <= 5) text += " Hurry up!";
+    }
+
+    // Update DOM and style in one place
+    timcontent.textContent = text;
+    Object.assign(timcontent.style, {
+      fontSize: "30px",
+      color: timeLeft <= 5 && timeLeft > 0 ? "red" : "white"
+    });
+
+    // Console log for debugging
+    console.log(text);
+
+    // Decrease time
+    timeLeft--;
+
+    // Stop timer if done
+    if (timeLeft < 0) clearInterval(timer);
+  }, 1000);
+}
+
+startTimer(10);
+
+
+
+
+
+
+    const functionName = (num) => {
+   const result = num * 2;
+   return result;
+};
+
+
+
+const checkEven = (num) => {
+    if (num %2 === 0) {
+        return "Even";
+    }
+    return "Odd";
+}
+console.log(checkEven(4));
+console.log(checkEven(5));
+
+const startStopwatch = () => {
+    if (!isRunning) {
+        setIsRuning(true);
+    }
+}
+
+     function loadQuestion() {
+  // reset old stuff
+ clearInterval(timer);
+ nextButton.style.add = "hidden";
+
+ ser
+  // set initial time
+
+  // start timer
+
+  // if time ends
+}
+
+
+</script>
+</body>
+</html>
